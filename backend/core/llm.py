@@ -143,7 +143,7 @@ class OllamaLLM:
         }
 
     # Remove @retry decorator effect — direct call with explicit timeout
-        with httpx.Client(timeout=httpx.Timeout(300.0, connect=30.0)) as client:
+        with httpx.Client(timeout=httpx.Timeout(self.timeout, connect=30.0)) as client:
             resp = client.post(f"{self.base_url}/api/chat", json=payload)
             resp.raise_for_status()
 
